@@ -1,4 +1,4 @@
-# logger_own
+# SafeLog
 
 一个面向 Linux/Windows 的高性能 C++17 日志库，支持控制台输出与**加密落盘**两种后端，内置编译期级别过滤、异步刷新、文件滚动淘汰，并附带解密工具。
 
@@ -11,7 +11,7 @@
 - **可插拔 Sink 后端**
   - `ConsoleSink`：彩色控制台输出，格式化器可运行时替换。
   - `EffectiveSink`：日志加密、压缩后落盘，适合敏感/大流量场景。
-- **EffectiveSink 能力**：Protobuf 序列化 + ECDH 密钥协商 + AES 加密 + zlib 压缩 + mmap 双缓冲缓存 + 按时间/大小滚动淘汰。
+- **EffectiveSink 能力**：Protobuf 序列化 + ECDH 密钥协商 + AES 加密 + zlib 压缩 + mmap 双缓冲缓存 + 有界缓存/超时等待/日志分级降级机制缓解速度问题
 - **内置解密工具** `decode`：用私钥还原加密日志文件为可读文本。
 
 ## 目录结构
